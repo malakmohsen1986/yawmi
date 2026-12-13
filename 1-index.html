@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e5a4e">
+<meta name="description" content="يومي — مواعيدك وصلواتك في شاشة واحدة">
+<title>يومي</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="يومي">
+<link rel="stylesheet" href="./fonts.css">
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <g id="i-gear"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9 4.6h.1A1.6 1.6 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></g>
+    <g id="i-users"><path d="M16 19v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V19"/><circle cx="9" cy="7.5" r="3.5"/><path d="M22 19v-1.5a4 4 0 0 0-3-3.9"/><path d="M16 4.1a4 4 0 0 1 0 7.8"/></g>
+    <g id="i-briefcase"><rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M3 12.5h18"/></g>
+    <g id="i-link"><path d="M9.5 14.5a4 4 0 0 1 0-5.7l2.3-2.3a4 4 0 1 1 5.7 5.7l-1.3 1.3"/><path d="M14.5 9.5a4 4 0 0 1 0 5.7l-2.3 2.3a4 4 0 1 1-5.7-5.7l1.3-1.3"/></g>
+    <g id="i-user"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></g>
+    <g id="i-moon"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></g>
+    <g id="i-bell"><path d="M18 8.5a6 6 0 1 0-12 0c0 5-2 6.5-2 6.5h16s-2-1.5-2-6.5"/><path d="M13.7 19a2 2 0 0 1-3.4 0"/></g>
+    <g id="i-clock"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g>
+    <g id="i-pin"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></g>
+    <g id="i-plus"><path d="M12 5v14M5 12h14"/></g>
+    <g id="i-close"><path d="M6 6l12 12M18 6L6 18"/></g>
+    <g id="i-chevron-r"><path d="M9 5l7 7-7 7"/></g>
+    <g id="i-chevron-l"><path d="M15 5l-7 7 7 7"/></g>
+    <g id="i-check"><path d="M4 12.5l5 5L20 6.5"/></g>
+    <g id="i-cal"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></g>
+    <g id="i-download"><path d="M12 4v11"/><path d="M8 11.5l4 4 4-4"/><path d="M4.5 19.5h15"/></g>
+    <g id="i-upload"><path d="M12 15V4"/><path d="M8 7.5l4-4 4 4"/><path d="M4.5 19.5h15"/></g>
+    <g id="i-alarm"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5"/><path d="M4.5 5.5l2.5-2M19.5 5.5L17 3.5"/></g>
+    <g id="i-trash"><path d="M4 7h16"/><path d="M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2"/><path d="M6.5 7l.8 12a2 2 0 0 0 2 1.9h5.4a2 2 0 0 0 2-1.9l.8-12"/></g>
+    <g id="i-sunrise"><path d="M12 3v4M5.6 6.1l2.5 2.5M18.4 6.1l-2.5 2.5M2.5 18h19"/><path d="M7 14.5a5 5 0 0 1 10 0"/><path d="M2.5 21.5h19"/></g>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-moon"/></svg></span>
+    <span class="brand__name">يومي</span>
+  </div>
+  <div class="topbar__actions">
+    <button class="iconbtn" id="btnInstall" hidden aria-label="تثبيت التطبيق"><svg viewBox="0 0 24 24"><use href="#i-download"/></svg></button>
+    <button class="iconbtn" id="btnSettings" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><use href="#i-gear"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <p class="greet" id="greet"></p>
+  <section class="datebar" aria-label="التاريخ">
+    <button class="iconbtn iconbtn--ghost" id="btnPrevDay" aria-label="اليوم السابق"><svg viewBox="0 0 24 24"><use href="#i-chevron-r"/></svg></button>
+    <button class="datebar__label" id="btnPickDate">
+      <strong id="dateLabel">—</strong>
+      <span id="dateSub">—</span>
+    </button>
+    <button class="iconbtn iconbtn--ghost" id="btnNextDay" aria-label="اليوم التالي"><svg viewBox="0 0 24 24"><use href="#i-chevron-l"/></svg></button>
+  </section>
+
+  <section id="hero" class="hero" aria-live="polite"></section>
+
+  <div class="segmented" role="tablist" aria-label="طريقة العرض">
+    <button role="tab" class="segmented__btn is-active" data-view="day" id="tabDay">يوم</button>
+    <button role="tab" class="segmented__btn" data-view="week" id="tabWeek">أسبوع</button>
+  </div>
+
+  <section id="dayView"></section>
+  <section id="weekView" hidden></section>
+</main>
+
+<div class="bottombar">
+  <button class="btn btn--primary btn--big" id="btnAdd">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg>
+    <span>إضافة ميعاد</span>
+  </button>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<section class="sheet" id="sheetEdit" role="dialog" aria-modal="true" aria-labelledby="editTitle" hidden>
+  <div class="sheet__head">
+    <h2 id="editTitle">إضافة ميعاد</h2>
+    <button class="iconbtn iconbtn--ghost" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+  </div>
+  <form class="sheet__body" id="formEdit" novalidate>
+    <div class="field">
+      <span class="field__label">النوع</span>
+      <div class="chips" id="typeChips"></div>
+    </div>
+    <div class="field">
+      <label class="field__label" for="inTitle">العنوان</label>
+      <input class="input" id="inTitle" type="text" autocomplete="off" placeholder="مثال: اجتماع مجلس الكلية" required>
+    </div>
+    <div class="field field--row">
+      <div class="field field--grow">
+        <span class="field__label">التاريخ</span>
+        <button type="button" class="input input--btn" id="inDate">—</button>
+      </div>
+      <div class="field field--grow">
+        <span class="field__label">الوقت</span>
+        <button type="button" class="input input--btn" id="inTime">—</button>
+      </div>
+    </div>
+    <div class="field field--row">
+      <label class="switch" for="inAlerts">
+        <input type="checkbox" id="inAlerts">
+        <span class="switch__track" aria-hidden="true"><span class="switch__dot"></span></span>
+        <span class="switch__text">تنبيه قبل الموعد: 6 ساعات و45 دقيقة</span>
+      </label>
+    </div>
+    <div class="field">
+      <label class="field__label" for="inPlace">المكان <span class="field__hint">اختياري</span></label>
+      <input class="input" id="inPlace" type="text" autocomplete="off" placeholder="مثال: قاعة الاجتماعات">
+    </div>
+    <div class="field">
+      <label class="field__label" for="inNotes">ملاحظات <span class="field__hint">اختياري</span></label>
+      <textarea class="input input--area" id="inNotes" rows="3" placeholder="أي تفاصيل تحب ترجع لها"></textarea>
+    </div>
+    <p class="formerr" id="formErr" hidden>اكتب عنوان للميعاد الأول.</p>
+    <div class="sheet__actions">
+      <button type="submit" class="btn btn--primary">حفظ</button>
+      <button type="button" class="btn btn--ghost" id="btnDelete" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"/></svg>
+        <span>حذف</span>
+      </button>
+      <button type="button" class="btn btn--ghost" id="btnIcsOne" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg>
+        <span>أضف للتقويم</span>
+      </button>
+    </div>
+  </form>
+</section>
+
+<section class="sheet" id="sheetCal" role="dialog" aria-modal="true" aria-labelledby="calTitle" hidden>
+  <div class="sheet__head">
+    <h2 id="calTitle">اختار التاريخ</h2>
+    <button class="iconbtn iconbtn--ghost" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="sheet__body">
+    <div class="quickrow" id="quickDates"></div>
+    <div class="cal">
+      <div class="cal__head">
+        <button class="iconbtn iconbtn--ghost" id="calPrev" aria-label="الشهر السابق"><svg viewBox="0 0 24 24"><use href="#i-chevron-r"/></svg></button>
+        <strong id="calMonth">—</strong>
+        <button class="iconbtn iconbtn--ghost" id="calNext" aria-label="الشهر التالي"><svg viewBox="0 0 24 24"><use href="#i-chevron-l"/></svg></button>
+      </div>
+      <div class="cal__grid" id="calGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="sheetTime" role="dialog" aria-modal="true" aria-labelledby="timeTitle" hidden>
+  <div class="sheet__head">
+    <h2 id="timeTitle">اختار الوقت</h2>
+    <button class="iconbtn iconbtn--ghost" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="sheet__body">
+    <div class="timepick">
+      <div class="timepick__col">
+        <span class="field__label">الساعة</span>
+        <button class="stepper" data-tp="h-up" aria-label="زيادة الساعة">▲</button>
+        <output class="timepick__val" id="tpHour">—</output>
+        <button class="stepper" data-tp="h-down" aria-label="تقليل الساعة">▼</button>
+      </div>
+      <div class="timepick__col">
+        <span class="field__label">الدقيقة</span>
+        <button class="stepper" data-tp="m-up" aria-label="زيادة الدقيقة">▲</button>
+        <output class="timepick__val" id="tpMin">—</output>
+        <button class="stepper" data-tp="m-down" aria-label="تقليل الدقيقة">▼</button>
+      </div>
+      <div class="timepick__col">
+        <span class="field__label">الفترة</span>
+        <button type="button" class="periodbtn" data-tp="ap" id="tpAp" aria-label="تغيير الفترة">—</button>
+      </div>
+    </div>
+    <div class="quickrow" id="quickTimes"></div>
+    <div class="sheet__actions">
+      <button type="button" class="btn btn--primary" id="tpDone">تم</button>
+      <button type="button" class="btn btn--ghost" id="tpClear">بدون وقت</button>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="sheetSettings" role="dialog" aria-modal="true" aria-labelledby="setTitle" hidden>
+  <div class="sheet__head">
+    <h2 id="setTitle">الإعدادات</h2>
+    <button class="iconbtn iconbtn--ghost" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="sheet__body">
+    <div class="field">
+      <label class="field__label" for="inName">الاسم</label>
+      <input class="input" id="inName" type="text" autocomplete="off" placeholder="الاسم اللي يظهر في الترحيب">
+    </div>
+    <div class="field">
+      <label class="field__label" for="inCity">مدينة مواعيد الصلاة</label>
+      <select class="input" id="inCity"></select>
+    </div>
+    <div class="field">
+      <label class="switch" for="swSound">
+        <input type="checkbox" id="swSound">
+        <span class="switch__track" aria-hidden="true"><span class="switch__dot"></span></span>
+        <span class="switch__text">صوت التنبيه</span>
+      </label>
+      <label class="switch" for="swAdhan">
+        <input type="checkbox" id="swAdhan">
+        <span class="switch__track" aria-hidden="true"><span class="switch__dot"></span></span>
+        <span class="switch__text">تنبيه الأذان</span>
+      </label>
+    </div>
+    <div class="settingsblock">
+      <h3>التقويم والنسخ الاحتياطي</h3>
+      <button class="listbtn" id="btnIcsAll">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg>
+        <span><strong>تصدير كل المواعيد للتقويم</strong><small>ملف واحد فيه تنبيه 6 ساعات وتنبيه 45 دقيقة</small></span>
+      </button>
+      <button class="listbtn" id="btnInstallHelp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
+        <span><strong>تثبيت التطبيق على الشاشة الرئيسية</strong><small>خطوتين وتفتحه من غير متصفح</small></span>
+      </button>
+      <button class="listbtn" id="btnExport">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
+        <span><strong>تنزيل نسخة احتياطية</strong><small>كل مواعيدك وإعداداتك في ملف واحد</small></span>
+      </button>
+      <button class="listbtn" id="btnImport">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"/></svg>
+        <span><strong>استيراد نسخة احتياطية</strong><small>يستبدل المواعيد الحالية بمواعيد الملف</small></span>
+      </button>
+    </div>
+    <p class="note">
+      التنبيهات بتشتغل والتطبيق مفتوح. لو قفلت التطبيق، مفيش ضمان إن الموبايل ينبّه —
+      عشان كده زرار «تصدير للتقويم» بيحوّل المواعيد لتقويم موبايلك، وهو اللي ينبّه في أي وقت.
+    </p>
+    <p class="version">يومي · النسخة 1.0</p>
+  </div>
+</section>
+
+<section class="sheet sheet--alert" id="sheetAlert" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle" hidden>
+  <div class="alert__badge" id="alertBadge"><svg viewBox="0 0 24 24"><use href="#i-bell"/></svg></div>
+  <p class="alert__kicker" id="alertKicker">تنبيه</p>
+  <h2 class="alert__title" id="alertTitle">—</h2>
+  <p class="alert__meta" id="alertMeta">—</p>
+  <div class="alert__actions">
+    <button class="btn btn--primary" id="alertOk">تمام</button>
+    <button class="btn btn--ghost" id="alertSnooze">بعد 5 دقايق</button>
+  </div>
+</section>
+
+<input type="file" id="fileImport" accept="application/json,.json" hidden>
+
+<script src="./prayer.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
